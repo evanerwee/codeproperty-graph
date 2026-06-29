@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/codeproperty_graph"]
+
+[project]
+name = "codeproperty-graph"
+version = "0.1.0"
+description = "CPG domain layer — Joern-based code property graph delta ingestion built on document-graph"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = [
+  "document-graph>=3.0.7",
+  "boto3>=1.26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.0",
+  "pytest-cov>=4.0",
+  "pytest-asyncio>=0.21.0",
+]
+
+[project.urls]
+Repository = "https://github.com/RW-Lab/codeproperty-graph"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
