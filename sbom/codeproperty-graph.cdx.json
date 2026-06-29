@@ -1,0 +1,808 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:6f9a1c2e-1b3d-4e5a-9c7b-2a4f6d8e0b11",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-06-29T00:00:00Z",
+    "lifecycles": [{ "phase": "build" }],
+    "tools": {
+      "components": [
+        { "type": "application", "name": "Kiro", "manufacturer": { "name": "Kiro" } }
+      ]
+    },
+    "component": {
+      "type": "library",
+      "bom-ref": "pkg:pypi/codeproperty-graph@0.1.0",
+      "name": "codeproperty-graph",
+      "version": "0.1.0",
+      "description": "CPG domain layer - Joern-based code property graph delta ingestion built on document-graph",
+      "purl": "pkg:pypi/codeproperty-graph@0.1.0",
+      "licenses": [{ "license": { "id": "Apache-2.0" } }],
+      "externalReferences": [
+        { "type": "vcs", "url": "https://github.com/RW-Lab/codeproperty-graph" }
+      ],
+      "properties": [{ "name": "stack:layer", "value": "domain" }]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/document-graph@3.0.7",
+      "name": "document-graph",
+      "version": "3.0.7",
+      "description": "Typed property-graph primitives, Cypher generation, multi-tenancy (infra layer)",
+      "scope": "required",
+      "purl": "pkg:pypi/document-graph@3.0.7",
+      "licenses": [{ "license": { "id": "Apache-2.0" } }],
+      "externalReferences": [
+        { "type": "vcs", "url": "https://github.com/evanerwee/document-graph" }
+      ],
+      "properties": [
+        { "name": "stack:layer", "value": "infra" },
+        { "name": "install:status", "value": "installed" }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/graphrag-lexical-graph@3.18.5",
+      "name": "graphrag-lexical-graph",
+      "version": "3.18.5",
+      "description": "AWS graphrag-toolkit lexical-graph foundation: GraphStore, Neptune/AOSS writers, LexicalGraphIndex. Optional [graphrag] extra of document-graph; NOT installed in this venv.",
+      "scope": "optional",
+      "purl": "pkg:pypi/graphrag-lexical-graph@3.18.5",
+      "licenses": [{ "license": { "id": "Apache-2.0" } }],
+      "hashes": [
+        { "alg": "SHA-256", "content": "da5411bd03b3f1bd30aef016a11bead679a1dc5bdfd5f535ec61ce6216926c45" }
+      ],
+      "externalReferences": [
+        { "type": "vcs", "url": "https://github.com/awslabs/graphrag-toolkit" },
+        { "type": "distribution", "url": "https://pypi.org/project/graphrag-lexical-graph/3.18.5/" }
+      ],
+      "properties": [
+        { "name": "stack:layer", "value": "foundation" },
+        { "name": "install:status", "value": "declared-not-installed" },
+        { "name": "version:source", "value": "PyPI graphrag-lexical-graph==3.18.5 (declared >=3.18.0 in document-graph[graphrag])" }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/llama-index-core@0.14.20",
+      "name": "llama-index-core",
+      "version": "0.14.20",
+      "description": "LlamaIndex core framework (lexical-graph dependency)",
+      "scope": "optional",
+      "purl": "pkg:pypi/llama-index-core@0.14.20",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "properties": [
+        { "name": "stack:layer", "value": "foundation" },
+        { "name": "install:status", "value": "declared-not-installed" },
+        { "name": "resolved-from", "value": "PyPI graphrag-lexical-graph==3.18.5 requires_dist" },
+        { "name": "transitive-closure", "value": "not-expanded (layer not installed)" }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/llama-index-embeddings-bedrock@0.8.0",
+      "name": "llama-index-embeddings-bedrock",
+      "version": "0.8.0",
+      "description": "LlamaIndex embeddings adapter for Amazon Bedrock (lexical-graph dependency)",
+      "scope": "optional",
+      "purl": "pkg:pypi/llama-index-embeddings-bedrock@0.8.0",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "properties": [
+        { "name": "stack:layer", "value": "foundation" },
+        { "name": "install:status", "value": "declared-not-installed" },
+        { "name": "resolved-from", "value": "PyPI graphrag-lexical-graph==3.18.5 requires_dist" }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/llama-index-llms-anthropic@0.11.2",
+      "name": "llama-index-llms-anthropic",
+      "version": "0.11.2",
+      "description": "LlamaIndex LLM adapter for Anthropic (lexical-graph dependency)",
+      "scope": "optional",
+      "purl": "pkg:pypi/llama-index-llms-anthropic@0.11.2",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "properties": [
+        { "name": "stack:layer", "value": "foundation" },
+        { "name": "install:status", "value": "declared-not-installed" },
+        { "name": "resolved-from", "value": "PyPI graphrag-lexical-graph==3.18.5 requires_dist" }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/llama-index-llms-bedrock-converse@0.14.6",
+      "name": "llama-index-llms-bedrock-converse",
+      "version": "0.14.6",
+      "description": "LlamaIndex LLM adapter for Amazon Bedrock Converse API (lexical-graph dependency)",
+      "scope": "optional",
+      "purl": "pkg:pypi/llama-index-llms-bedrock-converse@0.14.6",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "properties": [
+        { "name": "stack:layer", "value": "foundation" },
+        { "name": "install:status", "value": "declared-not-installed" },
+        { "name": "resolved-from", "value": "PyPI graphrag-lexical-graph==3.18.5 requires_dist" }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/anthropic-bedrock@0.8.0",
+      "name": "anthropic-bedrock",
+      "version": "0.8.0",
+      "description": "Anthropic client for Amazon Bedrock (lexical-graph dependency)",
+      "scope": "optional",
+      "purl": "pkg:pypi/anthropic-bedrock@0.8.0",
+      "properties": [
+        { "name": "stack:layer", "value": "foundation" },
+        { "name": "install:status", "value": "declared-not-installed" },
+        { "name": "resolved-from", "value": "PyPI graphrag-lexical-graph==3.18.5 requires_dist" },
+        { "name": "license:status", "value": "unverified (not installed)" }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/spacy@3.8.7",
+      "name": "spacy",
+      "version": "3.8.7",
+      "description": "Industrial-strength NLP (lexical-graph dependency)",
+      "scope": "optional",
+      "purl": "pkg:pypi/spacy@3.8.7",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "properties": [
+        { "name": "stack:layer", "value": "foundation" },
+        { "name": "install:status", "value": "declared-not-installed" },
+        { "name": "resolved-from", "value": "PyPI graphrag-lexical-graph==3.18.5 requires_dist" },
+        { "name": "transitive-closure", "value": "not-expanded (layer not installed)" }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/smart-open@7.1.0",
+      "name": "smart-open",
+      "version": "7.1.0",
+      "description": "Streaming reads/writes for S3 and other stores (lexical-graph dependency)",
+      "scope": "optional",
+      "purl": "pkg:pypi/smart-open@7.1.0",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "properties": [
+        { "name": "stack:layer", "value": "foundation" },
+        { "name": "install:status", "value": "declared-not-installed" },
+        { "name": "resolved-from", "value": "PyPI graphrag-lexical-graph==3.18.5 requires_dist" }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/python-dotenv@1.2.2",
+      "name": "python-dotenv",
+      "version": "1.2.2",
+      "description": "Reads key-value pairs from .env files (lexical-graph dependency)",
+      "scope": "optional",
+      "purl": "pkg:pypi/python-dotenv@1.2.2",
+      "licenses": [{ "license": { "id": "BSD-3-Clause" } }],
+      "properties": [
+        { "name": "stack:layer", "value": "foundation" },
+        { "name": "install:status", "value": "declared-not-installed" },
+        { "name": "resolved-from", "value": "PyPI graphrag-lexical-graph==3.18.5 requires_dist" }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/lru-dict@1.3.0",
+      "name": "lru-dict",
+      "version": "1.3.0",
+      "description": "Fast LRU dict implementation (lexical-graph dependency)",
+      "scope": "optional",
+      "purl": "pkg:pypi/lru-dict@1.3.0",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "properties": [
+        { "name": "stack:layer", "value": "foundation" },
+        { "name": "install:status", "value": "declared-not-installed" },
+        { "name": "resolved-from", "value": "PyPI graphrag-lexical-graph==3.18.5 requires_dist" }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/json2xml@5.2.0",
+      "name": "json2xml",
+      "version": "5.2.0",
+      "description": "Convert JSON to XML (lexical-graph dependency)",
+      "scope": "optional",
+      "purl": "pkg:pypi/json2xml@5.2.0",
+      "properties": [
+        { "name": "stack:layer", "value": "foundation" },
+        { "name": "install:status", "value": "declared-not-installed" },
+        { "name": "resolved-from", "value": "PyPI graphrag-lexical-graph==3.18.5 requires_dist" },
+        { "name": "license:status", "value": "unverified (not installed)" }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pipe@2.2",
+      "name": "pipe",
+      "version": "2.2",
+      "description": "Infix programming toolkit (lexical-graph dependency)",
+      "scope": "optional",
+      "purl": "pkg:pypi/pipe@2.2",
+      "properties": [
+        { "name": "stack:layer", "value": "foundation" },
+        { "name": "install:status", "value": "declared-not-installed" },
+        { "name": "resolved-from", "value": "PyPI graphrag-lexical-graph==3.18.5 requires_dist" },
+        { "name": "license:status", "value": "unverified (not installed)" }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/tfidf-matcher@0.3.0",
+      "name": "tfidf-matcher",
+      "version": "0.3.0",
+      "description": "TF-IDF based string matching (lexical-graph dependency)",
+      "scope": "optional",
+      "purl": "pkg:pypi/tfidf-matcher@0.3.0",
+      "properties": [
+        { "name": "stack:layer", "value": "foundation" },
+        { "name": "install:status", "value": "declared-not-installed" },
+        { "name": "resolved-from", "value": "PyPI graphrag-lexical-graph==3.18.5 requires_dist" },
+        { "name": "license:status", "value": "unverified (not installed)" }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/boto3@1.43.36",
+      "name": "boto3",
+      "version": "1.43.36",
+      "description": "AWS SDK for Python (S3 + Neptune access)",
+      "scope": "required",
+      "purl": "pkg:pypi/boto3@1.43.36",
+      "licenses": [{ "license": { "id": "Apache-2.0" } }],
+      "properties": [{ "name": "install:status", "value": "installed" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/botocore@1.43.36",
+      "name": "botocore",
+      "version": "1.43.36",
+      "description": "Low-level core of boto3",
+      "scope": "required",
+      "purl": "pkg:pypi/botocore@1.43.36",
+      "licenses": [{ "license": { "id": "Apache-2.0" } }],
+      "properties": [{ "name": "install:status", "value": "installed" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/s3transfer@0.19.0",
+      "name": "s3transfer",
+      "version": "0.19.0",
+      "description": "Amazon S3 transfer manager",
+      "scope": "required",
+      "purl": "pkg:pypi/s3transfer@0.19.0",
+      "licenses": [{ "license": { "id": "Apache-2.0" } }],
+      "properties": [{ "name": "install:status", "value": "installed" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/jmespath@1.1.0",
+      "name": "jmespath",
+      "version": "1.1.0",
+      "description": "JSON matching expressions (boto3 dependency)",
+      "scope": "required",
+      "purl": "pkg:pypi/jmespath@1.1.0",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "properties": [{ "name": "install:status", "value": "installed" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/python-dateutil@2.9.0.post0",
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "description": "Extensions to the standard datetime module (botocore dependency)",
+      "scope": "required",
+      "purl": "pkg:pypi/python-dateutil@2.9.0.post0",
+      "licenses": [{ "expression": "Apache-2.0 OR BSD-3-Clause" }],
+      "properties": [{ "name": "install:status", "value": "installed" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/six@1.17.0",
+      "name": "six",
+      "version": "1.17.0",
+      "description": "Python 2/3 compatibility utilities (dateutil dependency)",
+      "scope": "required",
+      "purl": "pkg:pypi/six@1.17.0",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "properties": [{ "name": "install:status", "value": "installed" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/urllib3@2.7.0",
+      "name": "urllib3",
+      "version": "2.7.0",
+      "description": "HTTP library with connection pooling (botocore dependency)",
+      "scope": "required",
+      "purl": "pkg:pypi/urllib3@2.7.0",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "properties": [{ "name": "install:status", "value": "installed" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/networkx@3.6.1",
+      "name": "networkx",
+      "version": "3.6.1",
+      "description": "Graph algorithms (document-graph dependency)",
+      "scope": "required",
+      "purl": "pkg:pypi/networkx@3.6.1",
+      "licenses": [{ "license": { "id": "BSD-3-Clause" } }],
+      "properties": [{ "name": "install:status", "value": "installed" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/numpy@2.5.0",
+      "name": "numpy",
+      "version": "2.5.0",
+      "description": "Array computing backend (pandas dependency)",
+      "scope": "required",
+      "purl": "pkg:pypi/numpy@2.5.0",
+      "licenses": [{ "expression": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0" }],
+      "properties": [{ "name": "install:status", "value": "installed" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pandas@3.0.4",
+      "name": "pandas",
+      "version": "3.0.4",
+      "description": "Dataframes / ETL (document-graph dependency)",
+      "scope": "required",
+      "purl": "pkg:pypi/pandas@3.0.4",
+      "licenses": [{ "license": { "id": "BSD-3-Clause" } }],
+      "properties": [{ "name": "install:status", "value": "installed" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pydantic@2.13.4",
+      "name": "pydantic",
+      "version": "2.13.4",
+      "description": "Data validation / models (document-graph dependency)",
+      "scope": "required",
+      "purl": "pkg:pypi/pydantic@2.13.4",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "properties": [{ "name": "install:status", "value": "installed" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pydantic-core@2.46.4",
+      "name": "pydantic-core",
+      "version": "2.46.4",
+      "description": "Pydantic core engine (Rust)",
+      "scope": "required",
+      "purl": "pkg:pypi/pydantic-core@2.46.4",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "properties": [{ "name": "install:status", "value": "installed" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/annotated-types@0.7.0",
+      "name": "annotated-types",
+      "version": "0.7.0",
+      "description": "Constraint types for typing.Annotated (pydantic dependency)",
+      "scope": "required",
+      "purl": "pkg:pypi/annotated-types@0.7.0",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "properties": [{ "name": "install:status", "value": "installed" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/typing-extensions@4.15.0",
+      "name": "typing-extensions",
+      "version": "4.15.0",
+      "description": "Backported type hints (pydantic dependency)",
+      "scope": "required",
+      "purl": "pkg:pypi/typing-extensions@4.15.0",
+      "licenses": [{ "license": { "id": "PSF-2.0" } }],
+      "properties": [{ "name": "install:status", "value": "installed" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/typing-inspection@0.4.2",
+      "name": "typing-inspection",
+      "version": "0.4.2",
+      "description": "Runtime typing introspection (pydantic dependency)",
+      "scope": "required",
+      "purl": "pkg:pypi/typing-inspection@0.4.2",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "properties": [{ "name": "install:status", "value": "installed" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pluggy@1.6.0",
+      "name": "pluggy",
+      "version": "1.6.0",
+      "description": "Plugin/hook mechanism (document-graph and pytest dependency)",
+      "scope": "required",
+      "purl": "pkg:pypi/pluggy@1.6.0",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "properties": [{ "name": "install:status", "value": "installed" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/packaging@26.2",
+      "name": "packaging",
+      "version": "26.2",
+      "description": "Core packaging utilities (pytest dependency)",
+      "scope": "optional",
+      "purl": "pkg:pypi/packaging@26.2",
+      "licenses": [{ "expression": "Apache-2.0 OR BSD-2-Clause" }],
+      "properties": [
+        { "name": "install:status", "value": "installed" },
+        { "name": "usage", "value": "dev/test" }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pytest@9.1.1",
+      "name": "pytest",
+      "version": "9.1.1",
+      "description": "Test framework",
+      "scope": "optional",
+      "purl": "pkg:pypi/pytest@9.1.1",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "properties": [
+        { "name": "install:status", "value": "installed" },
+        { "name": "usage", "value": "dev/test" }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pytest-asyncio@1.4.0",
+      "name": "pytest-asyncio",
+      "version": "1.4.0",
+      "description": "asyncio support for pytest",
+      "scope": "optional",
+      "purl": "pkg:pypi/pytest-asyncio@1.4.0",
+      "licenses": [{ "license": { "id": "Apache-2.0" } }],
+      "properties": [
+        { "name": "install:status", "value": "installed" },
+        { "name": "usage", "value": "dev/test" }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pytest-cov@7.1.0",
+      "name": "pytest-cov",
+      "version": "7.1.0",
+      "description": "Coverage plugin for pytest",
+      "scope": "optional",
+      "purl": "pkg:pypi/pytest-cov@7.1.0",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "properties": [
+        { "name": "install:status", "value": "installed" },
+        { "name": "usage", "value": "dev/test" }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/coverage@7.14.3",
+      "name": "coverage",
+      "version": "7.14.3",
+      "description": "Code coverage measurement (pytest-cov dependency)",
+      "scope": "optional",
+      "purl": "pkg:pypi/coverage@7.14.3",
+      "licenses": [{ "license": { "id": "Apache-2.0" } }],
+      "properties": [
+        { "name": "install:status", "value": "installed" },
+        { "name": "usage", "value": "dev/test" }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/iniconfig@2.3.0",
+      "name": "iniconfig",
+      "version": "2.3.0",
+      "description": "INI file parsing (pytest dependency)",
+      "scope": "optional",
+      "purl": "pkg:pypi/iniconfig@2.3.0",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "properties": [
+        { "name": "install:status", "value": "installed" },
+        { "name": "usage", "value": "dev/test" }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pygments@2.20.0",
+      "name": "pygments",
+      "version": "2.20.0",
+      "description": "Syntax highlighting (pytest dependency)",
+      "scope": "optional",
+      "purl": "pkg:pypi/pygments@2.20.0",
+      "licenses": [{ "license": { "id": "BSD-2-Clause" } }],
+      "properties": [
+        { "name": "install:status", "value": "installed" },
+        { "name": "usage", "value": "dev/test" }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pip@24.2",
+      "name": "pip",
+      "version": "24.2",
+      "description": "Package installer (tooling)",
+      "scope": "optional",
+      "purl": "pkg:pypi/pip@24.2",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "properties": [
+        { "name": "install:status", "value": "installed" },
+        { "name": "usage", "value": "tooling" }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "bom-ref": "service:aws-s3",
+      "provider": { "name": "Amazon Web Services" },
+      "group": "AWS",
+      "name": "Amazon S3",
+      "description": "Stores CPG artifacts (manifest.json, nodes.json, edges.json under cpg-exports/) and serves as a Bedrock Knowledge Bases data source.",
+      "properties": [
+        { "name": "requirement", "value": "required" },
+        { "name": "evidence", "value": "code: manifest_manager.py boto3.client('s3') get_object/put_object; user-confirmed (in use)" }
+      ]
+    },
+    {
+      "bom-ref": "service:aws-neptune",
+      "provider": { "name": "Amazon Web Services" },
+      "group": "AWS",
+      "name": "Amazon Neptune",
+      "description": "Graph store for CPG nodes/edges; tenant-scoped writes and DETACH DELETE via openCypher.",
+      "properties": [
+        { "name": "requirement", "value": "required" },
+        { "name": "evidence", "value": "code: tenant_ops.py / delta_ingestor.py graph_store.execute_query(); user-confirmed (in use)" }
+      ]
+    },
+    {
+      "bom-ref": "service:aws-iam",
+      "provider": { "name": "Amazon Web Services" },
+      "group": "AWS",
+      "name": "AWS IAM",
+      "description": "Identity and access for boto3 calls to S3 and Neptune.",
+      "properties": [
+        { "name": "requirement", "value": "required" },
+        { "name": "evidence", "value": "implicit: boto3 requires credentials/role" }
+      ]
+    },
+    {
+      "bom-ref": "service:aws-opensearch-serverless",
+      "provider": { "name": "Amazon Web Services" },
+      "group": "AWS",
+      "name": "Amazon OpenSearch Serverless",
+      "description": "Vector store (AOSS) for lexical-graph embeddings and the Bedrock Knowledge Bases vector index.",
+      "properties": [
+        { "name": "requirement", "value": "required" },
+        { "name": "evidence", "value": "user-confirmed (in use); ARCHITECTURE.md, document-graph README (aoss://)" }
+      ]
+    },
+    {
+      "bom-ref": "service:aws-bedrock",
+      "provider": { "name": "Amazon Web Services" },
+      "group": "AWS",
+      "name": "Amazon Bedrock",
+      "description": "Foundation models for lexical-graph extraction/query, plus managed features (Prompt Management, Knowledge Bases, Batch Inference).",
+      "externalReferences": [
+        { "type": "other", "comment": "Prompt Management console", "url": "https://us-east-1.console.aws.amazon.com/bedrock/home?region=us-east-1#/prompt-management" },
+        { "type": "other", "comment": "Knowledge Bases console", "url": "https://us-east-1.console.aws.amazon.com/bedrock/home?region=us-east-1#/knowledge-bases" },
+        { "type": "other", "comment": "Batch Inference console", "url": "https://us-east-1.console.aws.amazon.com/bedrock/home?region=us-east-1#/batch-inference" }
+      ],
+      "properties": [
+        { "name": "requirement", "value": "required" },
+        { "name": "evidence", "value": "user-confirmed (in use); HYBRID-GRAPH.md (LLM extraction)" },
+        { "name": "region", "value": "us-east-1" }
+      ],
+      "services": [
+        {
+          "bom-ref": "service:aws-bedrock-prompt-management",
+          "provider": { "name": "Amazon Web Services" },
+          "group": "AWS",
+          "name": "Amazon Bedrock Prompt Management",
+          "description": "Stores and versions prompts used by the extraction and query pipelines.",
+          "externalReferences": [
+            { "type": "other", "url": "https://us-east-1.console.aws.amazon.com/bedrock/home?region=us-east-1#/prompt-management" }
+          ],
+          "properties": [
+            { "name": "requirement", "value": "required" },
+            { "name": "evidence", "value": "user-confirmed (in use)" }
+          ]
+        },
+        {
+          "bom-ref": "service:aws-bedrock-knowledge-bases",
+          "provider": { "name": "Amazon Web Services" },
+          "group": "AWS",
+          "name": "Amazon Bedrock Knowledge Bases",
+          "description": "Managed RAG knowledge base: S3 data source + OpenSearch Serverless vector store + Bedrock embeddings.",
+          "externalReferences": [
+            { "type": "other", "url": "https://us-east-1.console.aws.amazon.com/bedrock/home?region=us-east-1#/knowledge-bases" }
+          ],
+          "properties": [
+            { "name": "requirement", "value": "required" },
+            { "name": "evidence", "value": "user-confirmed (in use)" }
+          ]
+        },
+        {
+          "bom-ref": "service:aws-bedrock-batch-inference",
+          "provider": { "name": "Amazon Web Services" },
+          "group": "AWS",
+          "name": "Amazon Bedrock Batch Inference",
+          "description": "Batch extraction mode used by lexical-graph for large-scale ingestion.",
+          "externalReferences": [
+            { "type": "other", "url": "https://us-east-1.console.aws.amazon.com/bedrock/home?region=us-east-1#/batch-inference" }
+          ],
+          "properties": [
+            { "name": "requirement", "value": "required" },
+            { "name": "evidence", "value": "user-confirmed (in use); lexical-graph batch extraction via Bedrock batch inference" }
+          ]
+        }
+      ]
+    },
+    {
+      "bom-ref": "service:aws-bedrock-agentcore",
+      "provider": { "name": "Amazon Web Services" },
+      "group": "AWS",
+      "name": "Amazon Bedrock AgentCore",
+      "description": "A2A runtime for cpg-agent, neptune-ingest-agent, graph-query-agent, graph-index-agent.",
+      "properties": [
+        { "name": "requirement", "value": "conditional" },
+        { "name": "evidence", "value": "docs: ARCHITECTURE.md (AgentCore Runtime)" }
+      ]
+    },
+    {
+      "bom-ref": "service:aws-ecs",
+      "provider": { "name": "Amazon Web Services" },
+      "group": "AWS",
+      "name": "Amazon ECS",
+      "description": "Container orchestration for the GraphRAG Helper and Joern CPG Helper (ccms-cluster).",
+      "properties": [
+        { "name": "requirement", "value": "conditional" },
+        { "name": "evidence", "value": "docs: ARCHITECTURE.md (ECS Fargate ccms-cluster)" }
+      ]
+    },
+    {
+      "bom-ref": "service:aws-fargate",
+      "provider": { "name": "Amazon Web Services" },
+      "group": "AWS",
+      "name": "AWS Fargate",
+      "description": "Serverless compute for the ECS helper services.",
+      "properties": [
+        { "name": "requirement", "value": "conditional" },
+        { "name": "evidence", "value": "docs: ARCHITECTURE.md (ECS Fargate)" }
+      ]
+    },
+    {
+      "bom-ref": "service:aws-sagemaker",
+      "provider": { "name": "Amazon Web Services" },
+      "group": "AWS",
+      "name": "Amazon SageMaker",
+      "description": "Notebook instance provisioned in the graphrag-toolkit stack; example notebooks run here.",
+      "properties": [
+        { "name": "requirement", "value": "conditional" },
+        { "name": "evidence", "value": "docs: document-graph README (SageMaker notebook)" }
+      ]
+    },
+    {
+      "bom-ref": "service:aws-vpc",
+      "provider": { "name": "Amazon Web Services" },
+      "group": "AWS",
+      "name": "Amazon VPC",
+      "description": "Network boundary for Neptune, OpenSearch Serverless, and SageMaker.",
+      "properties": [
+        { "name": "requirement", "value": "conditional" },
+        { "name": "evidence", "value": "docs: document-graph README (provisioned VPC)" }
+      ]
+    },
+    {
+      "bom-ref": "service:aws-cloudformation",
+      "provider": { "name": "Amazon Web Services" },
+      "group": "AWS",
+      "name": "AWS CloudFormation",
+      "description": "Provisions Neptune + OpenSearch Serverless + SageMaker via graphrag-toolkit templates.",
+      "properties": [
+        { "name": "requirement", "value": "conditional" },
+        { "name": "evidence", "value": "docs: document-graph README (CloudFormation stack)" }
+      ]
+    },
+    {
+      "bom-ref": "service:aws-glue",
+      "provider": { "name": "Amazon Web Services" },
+      "group": "AWS",
+      "name": "AWS Glue",
+      "description": "Optional schema discovery source via document-graph Glue schema provider.",
+      "properties": [
+        { "name": "requirement", "value": "conditional" },
+        { "name": "evidence", "value": "docs: document-graph schema providers (Glue)" }
+      ]
+    },
+    {
+      "bom-ref": "service:aws-ecr",
+      "provider": { "name": "Amazon Web Services" },
+      "group": "AWS",
+      "name": "Amazon ECR",
+      "description": "Container image registry for the Fargate helper services (implied).",
+      "properties": [
+        { "name": "requirement", "value": "supporting" },
+        { "name": "evidence", "value": "implied: ECS/Fargate container images" }
+      ]
+    },
+    {
+      "bom-ref": "service:aws-cloudwatch",
+      "provider": { "name": "Amazon Web Services" },
+      "group": "AWS",
+      "name": "Amazon CloudWatch",
+      "description": "Logs and metrics for ECS/Fargate, AgentCore, and Neptune (implied).",
+      "properties": [
+        { "name": "requirement", "value": "supporting" },
+        { "name": "evidence", "value": "implied: standard observability for the stack" }
+      ]
+    },
+    {
+      "bom-ref": "service:aws-sts",
+      "provider": { "name": "Amazon Web Services" },
+      "group": "AWS",
+      "name": "AWS STS",
+      "description": "Temporary credentials / role assumption for cross-service boto3 access (implied).",
+      "properties": [
+        { "name": "requirement", "value": "supporting" },
+        { "name": "evidence", "value": "implied: role assumption for boto3" }
+      ]
+    },
+    {
+      "bom-ref": "service:aws-kms",
+      "provider": { "name": "Amazon Web Services" },
+      "group": "AWS",
+      "name": "AWS KMS",
+      "description": "Encryption at rest for S3, Neptune, and OpenSearch Serverless (implied).",
+      "properties": [
+        { "name": "requirement", "value": "supporting" },
+        { "name": "evidence", "value": "implied: encryption at rest" }
+      ]
+    }
+  ],
+  "dependencies": [
+    { "ref": "pkg:pypi/codeproperty-graph@0.1.0", "dependsOn": ["pkg:pypi/boto3@1.43.36", "pkg:pypi/document-graph@3.0.7"] },
+    { "ref": "pkg:pypi/document-graph@3.0.7", "dependsOn": ["pkg:pypi/boto3@1.43.36", "pkg:pypi/networkx@3.6.1", "pkg:pypi/pandas@3.0.4", "pkg:pypi/pluggy@1.6.0", "pkg:pypi/pydantic@2.13.4", "pkg:pypi/graphrag-lexical-graph@3.18.5"] },
+    { "ref": "pkg:pypi/graphrag-lexical-graph@3.18.5", "dependsOn": ["pkg:pypi/anthropic-bedrock@0.8.0", "pkg:pypi/boto3@1.43.36", "pkg:pypi/botocore@1.43.36", "pkg:pypi/json2xml@5.2.0", "pkg:pypi/llama-index-core@0.14.20", "pkg:pypi/llama-index-embeddings-bedrock@0.8.0", "pkg:pypi/llama-index-llms-anthropic@0.11.2", "pkg:pypi/llama-index-llms-bedrock-converse@0.14.6", "pkg:pypi/lru-dict@1.3.0", "pkg:pypi/pipe@2.2", "pkg:pypi/python-dotenv@1.2.2", "pkg:pypi/smart-open@7.1.0", "pkg:pypi/spacy@3.8.7", "pkg:pypi/tfidf-matcher@0.3.0"] },
+    { "ref": "pkg:pypi/llama-index-core@0.14.20", "dependsOn": [] },
+    { "ref": "pkg:pypi/llama-index-embeddings-bedrock@0.8.0", "dependsOn": ["pkg:pypi/llama-index-core@0.14.20"] },
+    { "ref": "pkg:pypi/llama-index-llms-anthropic@0.11.2", "dependsOn": ["pkg:pypi/llama-index-core@0.14.20"] },
+    { "ref": "pkg:pypi/llama-index-llms-bedrock-converse@0.14.6", "dependsOn": ["pkg:pypi/llama-index-core@0.14.20"] },
+    { "ref": "pkg:pypi/anthropic-bedrock@0.8.0", "dependsOn": [] },
+    { "ref": "pkg:pypi/spacy@3.8.7", "dependsOn": [] },
+    { "ref": "pkg:pypi/smart-open@7.1.0", "dependsOn": [] },
+    { "ref": "pkg:pypi/python-dotenv@1.2.2", "dependsOn": [] },
+    { "ref": "pkg:pypi/lru-dict@1.3.0", "dependsOn": [] },
+    { "ref": "pkg:pypi/json2xml@5.2.0", "dependsOn": [] },
+    { "ref": "pkg:pypi/pipe@2.2", "dependsOn": [] },
+    { "ref": "pkg:pypi/tfidf-matcher@0.3.0", "dependsOn": [] },
+    { "ref": "pkg:pypi/boto3@1.43.36", "dependsOn": ["pkg:pypi/botocore@1.43.36", "pkg:pypi/jmespath@1.1.0", "pkg:pypi/s3transfer@0.19.0"] },
+    { "ref": "pkg:pypi/botocore@1.43.36", "dependsOn": ["pkg:pypi/jmespath@1.1.0", "pkg:pypi/python-dateutil@2.9.0.post0", "pkg:pypi/urllib3@2.7.0"] },
+    { "ref": "pkg:pypi/s3transfer@0.19.0", "dependsOn": ["pkg:pypi/botocore@1.43.36"] },
+    { "ref": "pkg:pypi/python-dateutil@2.9.0.post0", "dependsOn": ["pkg:pypi/six@1.17.0"] },
+    { "ref": "pkg:pypi/jmespath@1.1.0", "dependsOn": [] },
+    { "ref": "pkg:pypi/six@1.17.0", "dependsOn": [] },
+    { "ref": "pkg:pypi/urllib3@2.7.0", "dependsOn": [] },
+    { "ref": "pkg:pypi/networkx@3.6.1", "dependsOn": [] },
+    { "ref": "pkg:pypi/pandas@3.0.4", "dependsOn": ["pkg:pypi/numpy@2.5.0", "pkg:pypi/python-dateutil@2.9.0.post0"] },
+    { "ref": "pkg:pypi/numpy@2.5.0", "dependsOn": [] },
+    { "ref": "pkg:pypi/pydantic@2.13.4", "dependsOn": ["pkg:pypi/annotated-types@0.7.0", "pkg:pypi/pydantic-core@2.46.4", "pkg:pypi/typing-extensions@4.15.0", "pkg:pypi/typing-inspection@0.4.2"] },
+    { "ref": "pkg:pypi/pydantic-core@2.46.4", "dependsOn": ["pkg:pypi/typing-extensions@4.15.0"] },
+    { "ref": "pkg:pypi/typing-inspection@0.4.2", "dependsOn": ["pkg:pypi/typing-extensions@4.15.0"] },
+    { "ref": "pkg:pypi/annotated-types@0.7.0", "dependsOn": [] },
+    { "ref": "pkg:pypi/typing-extensions@4.15.0", "dependsOn": [] },
+    { "ref": "pkg:pypi/pluggy@1.6.0", "dependsOn": [] },
+    { "ref": "pkg:pypi/pytest@9.1.1", "dependsOn": ["pkg:pypi/iniconfig@2.3.0", "pkg:pypi/packaging@26.2", "pkg:pypi/pluggy@1.6.0", "pkg:pypi/pygments@2.20.0"] },
+    { "ref": "pkg:pypi/pytest-asyncio@1.4.0", "dependsOn": ["pkg:pypi/pytest@9.1.1"] },
+    { "ref": "pkg:pypi/pytest-cov@7.1.0", "dependsOn": ["pkg:pypi/pytest@9.1.1", "pkg:pypi/coverage@7.14.3"] },
+    { "ref": "pkg:pypi/coverage@7.14.3", "dependsOn": [] },
+    { "ref": "pkg:pypi/iniconfig@2.3.0", "dependsOn": [] },
+    { "ref": "pkg:pypi/packaging@26.2", "dependsOn": [] },
+    { "ref": "pkg:pypi/pygments@2.20.0", "dependsOn": [] },
+    { "ref": "pkg:pypi/pip@24.2", "dependsOn": [] }
+  ]
+}
