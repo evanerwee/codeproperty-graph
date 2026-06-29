@@ -69,7 +69,7 @@ graph TD
     end
 
     subgraph "Storage"
-        S3[(S3<br/>cpg-exports/{repo}/manifest.json<br/>nodes.json, edges.json)]
+        S3[(S3<br/>cpg-exports/REPO/manifest.json<br/>nodes.json, edges.json)]
         Neptune[(Neptune<br/>CPG nodes + edges<br/>tenant-scoped)]
     end
 
@@ -110,7 +110,7 @@ sequenceDiagram
     JH->>S3: Write nodes.json + edges.json
     JH->>JH: Compute method signatures (FULL_NAME + HASH)
     JH->>S3: Write manifest.json (signature, job_id, method_sigs)
-    JH-->>CPA: output: s3://bucket/cpg-exports/amigo-core/{job}/nodes.json
+    JH-->>CPA: output: s3://bucket/cpg-exports/amigo-core/JOB_ID/nodes.json
     CPA-->>RUN: step result
 
     RUN->>NIA: ingest_cpg(source_s3_uri)
@@ -119,12 +119,12 @@ sequenceDiagram
     GH->>S3: Read manifest.json (previous)
     
     alt Signature matches (no code changes)
-        GH-->>NIA: {"status": "SKIPPED", "reason": "no_changes"}
+        GH-->>NIA: SKIPPED - no_changes
     else Signature differs (code changed)
         GH->>Neptune: Write new nodes + edges (new tenant_id)
         GH->>Neptune: DETACH DELETE old tenant
         GH->>S3: Update manifest.json
-        GH-->>NIA: {"status": "INGESTED", "delta": "+2 -1 ~3 =150"}
+        GH-->>NIA: INGESTED - delta +2 -1 ~3 =150
     end
     NIA-->>RUN: step result
 ```
