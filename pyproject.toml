@@ -8,16 +8,28 @@ packages = ["src/codeproperty_graph"]
 [project]
 name = "codeproperty-graph"
 version = "0.1.0"
-description = "CPG domain layer — Joern-based code property graph delta ingestion built on document-graph"
+description = "Code Property Graphs — Joern/Semgrep extraction, AI vulnerability enrichment, risk scoring"
 readme = "README.md"
-requires-python = ">=3.10"
-license = "Apache-2.0"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "Evan Erwee", email = "evan@erwee.com"}]
+keywords = ["cpg", "code-analysis", "joern", "semgrep", "vulnerability", "graph", "neptune"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
 dependencies = [
-  "document-graph>=3.0.7",
+  "document-graph>=0.1.0",
   "boto3>=1.26.0",
 ]
 
 [project.optional-dependencies]
+graphrag = [
+  "graphrag-toolkit-lexical-graph>=3.18.0",
+]
 dev = [
   "pytest>=7.0",
   "pytest-cov>=4.0",
